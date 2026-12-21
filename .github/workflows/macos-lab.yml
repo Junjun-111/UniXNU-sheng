@@ -76,7 +76,7 @@ jobs:
               echo "main"
             fi
           }
-          CORE_REF=$(resolve_ref "UniXNU/UniXNU" "$INPUT_CORE_REF")
+          CORE_REF=$(resolve_ref "Junjun-111/UniXNU" "$INPUT_CORE_REF")
           NATIVEMETAL_REF=$(resolve_ref "UniXNU/NativeMetal" "")
           CFG_DIR=$([ "$PAGE_SIZE" = "4k" ] && echo "sheng_macos_4k" || echo "sheng_macos")
           DEFCONFIG=$([ "$PAGE_SIZE" = "4k" ] && echo "sheng_macos_4k_defconfig" || echo "sheng_macos_defconfig")
@@ -96,7 +96,7 @@ jobs:
       - name: Check out core sources
         uses: actions/checkout@v4
         with:
-          repository: UniXNU/UniXNU
+          repository: Junjun-111/UniXNU
           ref: ${{ steps.refs.outputs.core_ref }}
           path: UniXNU
           submodules: recursive
